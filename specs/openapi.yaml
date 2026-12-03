@@ -2085,10 +2085,10 @@ components:
       type: object
     ProjectPlanSubtaskAssigneeDto:
       required: [id, created_at, updated_at, employee_id, project_plan_subtask_id, hours]
-      properties: { id: { description: 'The ID of the project plan subtask assignee', type: integer, minimum: 1, example: 1 }, created_at: { description: 'The date and time when the resource was created', type: string, format: date-time }, updated_at: { description: 'The date and time when the resource was last updated', type: string, format: date-time }, employee_id: { description: 'The ID of the assigned employee', type: integer, minimum: 1, example: 1 }, project_plan_subtask_id: { description: 'The ID of the project plan subtask this assignee is attached to', type: integer, minimum: 1, example: 1 }, hours: { description: 'The number of hours allocated to this assignee', type: integer, minimum: 0, exclusiveMinimum: true, example: 8 }, strategy: { description: 'The allocation strategy used by the assignee', type: string, enum: [front, even], example: even, nullable: true } }
+      properties: { id: { description: 'The ID of the project plan subtask assignee', type: integer, minimum: 1, example: 1 }, created_at: { description: 'The date and time when the resource was created', type: string, format: date-time }, updated_at: { description: 'The date and time when the resource was last updated', type: string, format: date-time }, employee_id: { description: 'The ID of the assigned employee', type: integer, minimum: 1, example: 1 }, project_plan_subtask_id: { description: 'The ID of the project plan subtask this assignee is attached to', type: integer, minimum: 1, example: 1 }, hours: { description: 'The number of hours allocated to this assignee', type: integer, minimum: 0, example: 8 }, strategy: { description: 'The allocation strategy used by the assignee', type: string, enum: [front, even], example: even, nullable: true } }
       type: object
     PublicCreateProjectPlanSubtaskAssigneeDto:
-      required: [hours, employee_id, project_plan_subtask_id]
+      required: [employee_id, project_plan_subtask_id]
       properties: { include: { type: string } }
       type: object
     PatchProjectPlanEffortDto:
@@ -2109,10 +2109,10 @@ components:
       type: object
     ProjectPlanTaskAssigneeDto:
       required: [id, created_at, updated_at, employee_id, project_plan_task_id, hours]
-      properties: { id: { description: 'The ID of the project plan task assignee', type: integer, minimum: 1, example: 1 }, created_at: { description: 'The date and time when the resource was created', type: string, format: date-time }, updated_at: { description: 'The date and time when the resource was last updated', type: string, format: date-time }, employee_id: { description: 'The ID of the assigned employee', type: integer, minimum: 1, example: 1 }, project_plan_task_id: { description: 'The ID of the project plan task this assignee is attached to', type: integer, minimum: 1, example: 1 }, hours: { description: 'The number of hours allocated to this assignee', type: integer, minimum: 0, exclusiveMinimum: true, example: 8 }, strategy: { description: 'The allocation strategy used by the assignee', type: string, enum: [front, even], example: even, nullable: true } }
+      properties: { id: { description: 'The ID of the project plan task assignee', type: integer, minimum: 1, example: 1 }, created_at: { description: 'The date and time when the resource was created', type: string, format: date-time }, updated_at: { description: 'The date and time when the resource was last updated', type: string, format: date-time }, employee_id: { description: 'The ID of the assigned employee', type: integer, minimum: 1, example: 1 }, project_plan_task_id: { description: 'The ID of the project plan task this assignee is attached to', type: integer, minimum: 1, example: 1 }, hours: { description: 'The number of hours allocated to this assignee', type: integer, minimum: 0, example: 8 }, strategy: { description: 'The allocation strategy used by the assignee', type: string, enum: [front, even], example: even, nullable: true } }
       type: object
     PublicCreateProjectPlanTaskAssigneeDto:
-      required: [hours, employee_id, project_plan_task_id]
+      required: [employee_id, project_plan_task_id]
       properties: { include: { type: string } }
       type: object
     ProjectPlanTaskDto:
