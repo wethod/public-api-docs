@@ -1971,11 +1971,11 @@ components:
       type: object
     CreatePlanningRequestDTO:
       required: [person_id, project_id, date, hours]
-      properties: { person_id: { description: 'ID of the person to associate with this allocation', type: integer, example: 1 }, project_id: { description: 'ID of the project to associate with this allocation', type: integer, example: 12 }, date: { description: 'Allocation date. This follows the YYYY-MM-DD format', type: string, format: date, example: '2024-12-03' }, hours: { description: 'Allocation total hours', type: integer, maximum: 8, minimum: 1, example: 4 } }
+      properties: { person_id: { description: 'ID of the person to associate with this allocation', type: integer, example: 1 }, project_id: { description: 'ID of the project to associate with this allocation', type: integer, example: 12 }, date: { description: 'Allocation date. This follows the YYYY-MM-DD format', type: string, format: date, example: '2024-12-03' }, hours: { description: 'Allocation total hours. The total hours planned for the person on that day cannot exceed their capacity on that day (0 on non-working days).', type: integer, maximum: 8, minimum: 1, example: 4 } }
       type: object
     UpdatePlanningRequestDTO:
       required: [id]
-      properties: { hours: { description: 'Allocation total hours', type: integer, maximum: 8, minimum: 1, example: 4 } }
+      properties: { hours: { description: 'Allocation total hours. The total hours planned for the person on that day cannot exceed their capacity on that day (0 on non-working days).', type: integer, maximum: 8, minimum: 1, example: 4 } }
       type: object
     EmployeeWorkHourCapacityDto:
       required: [id, created_at, updated_at, person_id, capacity_id]
